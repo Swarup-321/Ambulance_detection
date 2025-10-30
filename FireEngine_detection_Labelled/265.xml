@@ -1,0 +1,38 @@
+<annotation>
+	<folder>FireEngine_detection_Labelled</folder>
+	<filename>265.jpg</filename>
+	<path>D:\Python Projects 24-25\Fire_engine_detection\FireEngine_detection_Labelled\265.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>640</width>
+		<height>480</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>Ambulance</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>336</xmin>
+			<ymin>96</ymin>
+			<xmax>380</xmax>
+			<ymax>160</ymax>
+		</bndbox>
+	</object>
+	<object>
+		<name>Fire_Engine</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>244</xmin>
+			<ymin>159</ymin>
+			<xmax>294</xmax>
+			<ymax>249</ymax>
+		</bndbox>
+	</object>
+</annotation>

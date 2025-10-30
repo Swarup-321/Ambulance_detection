@@ -1,0 +1,18 @@
+version 3.8
+pip install opencv-python
+pip install numpy
+pip install tensorflow
+pip install matplotlib
+pip install mutagen
+pip install gTTs
+pip install pyglet
+pip install pygame
+
+
+
+
+
+
+
+
+

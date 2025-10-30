@@ -1,0 +1,6 @@
+#define BLYNK_TEMPLATE_ID "TMPL3SDWqyNPr"
+#define BLYNK_TEMPLATE_NAME "Fire Engine"
+
+#define BLYNK_TEMPLATE_ID "TMPL3SDWqyNPr"
+#define BLYNK_TEMPLATE_NAME "Fire Engine"
+#define BLYNK_AUTH_TOKEN "sHhplNcnhrASiGR8vvr1ZluiZ7Wkh0hT"
