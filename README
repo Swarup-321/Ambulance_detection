@@ -1,87 +1,241 @@
-# 🚑 AI-Based Emergency Vehicle Detection System
+🚑 AI-Based Emergency Vehicle Detection System
 
-An AI-based computer vision system that detects **ambulances and fire engines in real time** using a camera. The system uses an object detection model to identify emergency vehicles and provides voice alerts and IoT-based communication to help traffic give priority to emergency vehicles.
+📌 Project Overview
 
----
+This project is an AI-based emergency vehicle detection system that uses a camera and computer vision to detect ambulances and fire engines in real time. When an emergency vehicle is detected, the system displays the detection, gives a voice alert, and communicates the event to an IoT system.
 
-## 📌 Project Overview
+🎯 Objectives
 
-Emergency vehicles such as ambulances and fire engines need to reach their destinations quickly. Traffic congestion can cause significant delays.
+Detect ambulances and fire engines automatically.
 
-This project uses **Artificial Intelligence and Computer Vision** to automatically detect emergency vehicles from live camera footage. When an emergency vehicle is detected, the system displays the detected vehicle, provides a voice alert, and communicates the detection to an IoT system.
+Perform real-time object detection using a camera.
 
----
+Display the detected vehicle with a bounding box and confidence score.
 
-## 🎯 Objectives
+Provide a voice alert to nearby traffic.
 
-- Detect ambulances and fire engines automatically.
-- Perform real-time object detection using a camera.
-- Display the detected emergency vehicle with a bounding box.
-- Provide a voice alert to nearby traffic.
-- Communicate emergency vehicle detection using IoT.
-- Control connected hardware using an ESP32 and relay.
+Communicate the emergency event through IoT.
 
----
+Use ESP32 and a relay for connected hardware control.
 
-## 🧠 AI Model
+🧠 AI Model
 
-The project uses:
+SSD MobileNet V2 FPNLite 320×320
 
-**SSD MobileNet V2 FPNLite 320×320**
+The model is trained using the TensorFlow Object Detection API and converted to TensorFlow Lite for real-time detection.
 
-The model is trained using the TensorFlow Object Detection API and converted into **TensorFlow Lite (`.tflite`)** for real-time inference.
+Detected Classes
 
-### Detected Classes
+Ambulance
 
-The model detects two classes:
+Fire_Engine
 
-1. `Ambulance`
-2. `Fire_Engine`
+🛠️ Technologies Used
 
----
+Python – Main programming
 
-## 🛠️ Technologies Used
+OpenCV – Image and video processing
 
-| Technology | Purpose |
-|------------|---------|
-| Python | Main programming |
-| OpenCV | Image and video processing |
-| TensorFlow | Model training |
-| TensorFlow Lite | Real-time model inference |
-| SSD MobileNet V2 FPNLite | Object detection |
-| LabelImg | Image annotation |
-| gTTS | Voice alert generation |
-| Pyglet | Audio playback |
-| ESP32 | IoT controller |
-| Blynk | Communication |
-| Arduino IDE | ESP32 programming |
-| Relay | Hardware control |
+TensorFlow – Model training
 
----
+TensorFlow Lite – Real-time inference
 
-## 🔄 System Workflow
+SSD MobileNet V2 FPNLite – Object detection
 
-```text
-Camera
-   ↓
-Live Video Frame
-   ↓
-OpenCV Preprocessing
-   ↓
-TensorFlow Lite Model
-   ↓
-Object Detection
-   ↓
-┌───────────────────────┐
-│ Ambulance / Fire Engine│
-└───────────┬───────────┘
-            ↓
-    Confidence Check
-            ↓
-     ┌──────┴──────┐
-     ↓             ↓
-Voice Alert     IoT Communication
-                    ↓
-                  ESP32
-                    ↓
-              Relay / LED
+LabelImg – Image annotation
+
+gTTS – Voice alerts
+
+Pyglet – Audio playback
+
+ESP32 – IoT controller
+
+Blynk / API communication – Communication
+
+Arduino IDE – ESP32 programming
+
+Relay and LED – Hardware control
+
+🔄 System Workflow
+
+Camera → Live Video Frame → OpenCV Preprocessing → TensorFlow Lite Model → Object Detection → Ambulance / Fire Engine → Confidence Check → Voice Alert + IoT Communication → ESP32 → Relay / LED
+
+📂 Main Project Files
+
+FireEngine_detection_engine.py – Main real-time detection program
+
+FireEngine_Dataset_Gen.py – Captures images for dataset creation
+
+FireEngineCommand.py – Sends emergency vehicle information for communication
+
+FireEngine_Detection01.ipynb – Model training notebook
+
+model/FireEngine_detection.tflite – Trained TensorFlow Lite model
+
+model/labelmap.txt – Class labels
+
+FireEngineDisplay.ino – ESP32 program
+
+📊 Dataset
+
+The dataset contains images of emergency vehicles with bounding-box annotations.
+
+Classes
+
+Ambulance
+
+Fire_Engine
+
+Images are annotated using LabelImg, and the annotations are stored in XML format.
+
+🏋️ Model Training
+
+The training process is:
+
+Collect Images → Annotate Images → Prepare Dataset → Create Training Data → Train Object Detection Model → Evaluate Model → Convert Model to TensorFlow Lite → Real-Time Detection
+
+Transfer learning is used with a pre-trained object detection model.
+
+🎥 Real-Time Detection
+
+The system captures live video using OpenCV. Each frame is passed to the TensorFlow Lite model.
+
+The model provides:
+
+Bounding box
+
+Object class
+
+Confidence score
+
+Example: Ambulance: 99%
+
+🔊 Voice Alert
+
+When an emergency vehicle is detected, the system provides a voice warning.
+
+Example:
+
+"Ambulance is detected in traffic, please give a side."
+
+For a fire engine:
+
+"Fire Engine is detected in traffic, please give a side."
+
+The project uses gTTS (Google Text-to-Speech) for generating the voice output.
+
+🌐 IoT Integration
+
+The project uses an ESP32 for the IoT part.
+
+AI Detection → Emergency Vehicle Detected → Communication Layer → ESP32 → Relay / LED
+
+The ESP32 can control connected hardware through a relay.
+
+⚙️ Hardware Components
+
+ESP32
+
+Relay Module
+
+LED
+
+Computer/Laptop
+
+Webcam/Camera
+
+Wi-Fi connection
+
+💻 Software Requirements
+
+Install the required Python libraries:
+
+pip install opencv-python
+pip install tensorflow
+pip install numpy
+pip install gTTS
+pip install pyglet
+pip install requests
+
+For the ESP32:
+
+Arduino IDE
+
+ESP32 board package
+
+Wi-Fi connectivity
+
+▶️ How to Run
+
+1. Clone the repository
+
+git clone <your-repository-url>
+cd Emergency-Vehicle-Detection
+
+2. Install dependencies
+
+pip install -r requirements.txt
+
+3. Connect the camera
+
+Connect a webcam or camera to the computer.
+
+4. Run the detection program
+
+python FireEngine_detection_engine.py
+
+The camera window will open and the system will start detecting emergency vehicles.
+
+🚨 Detection Response
+
+When a high-confidence emergency vehicle is detected, the system:
+
+Draws a bounding box around the vehicle.
+
+Displays the vehicle name and confidence.
+
+Generates a voice alert.
+
+Sends the emergency event to the communication layer.
+
+The IoT system can activate connected hardware.
+
+🚀 Future Scope
+
+Automatic traffic signal priority
+
+GPS-based emergency vehicle tracking
+
+Mobile application
+
+Cloud-based monitoring
+
+Multiple-camera traffic monitoring
+
+SMS/mobile notifications
+
+Emergency route optimization
+
+Real-time traffic density detection
+
+Secure AI-to-IoT communication
+
+Smart traffic management
+
+🎓 Project Domain
+
+Artificial Intelligence + Computer Vision + IoT
+
+Application: Smart Transportation and Emergency Response
+
+👨‍💻 Project Purpose
+
+This project is developed for educational and academic purposes to demonstrate how AI-based object detection can be combined with IoT technology to improve emergency vehicle response and traffic management.
+
+⚠️ Security Note
+
+Do not upload real Wi-Fi passwords, API keys, Blynk tokens, or other credentials to a public repository. Replace them with placeholders such as:
+
+YOUR_WIFI_PASSWORD
+YOUR_BLYNK_TOKEN
+YOUR_API_KEY
