@@ -1,0 +1,87 @@
+# 🚑 AI-Based Emergency Vehicle Detection System
+
+An AI-based computer vision system that detects **ambulances and fire engines in real time** using a camera. The system uses an object detection model to identify emergency vehicles and provides voice alerts and IoT-based communication to help traffic give priority to emergency vehicles.
+
+---
+
+## 📌 Project Overview
+
+Emergency vehicles such as ambulances and fire engines need to reach their destinations quickly. Traffic congestion can cause significant delays.
+
+This project uses **Artificial Intelligence and Computer Vision** to automatically detect emergency vehicles from live camera footage. When an emergency vehicle is detected, the system displays the detected vehicle, provides a voice alert, and communicates the detection to an IoT system.
+
+---
+
+## 🎯 Objectives
+
+- Detect ambulances and fire engines automatically.
+- Perform real-time object detection using a camera.
+- Display the detected emergency vehicle with a bounding box.
+- Provide a voice alert to nearby traffic.
+- Communicate emergency vehicle detection using IoT.
+- Control connected hardware using an ESP32 and relay.
+
+---
+
+## 🧠 AI Model
+
+The project uses:
+
+**SSD MobileNet V2 FPNLite 320×320**
+
+The model is trained using the TensorFlow Object Detection API and converted into **TensorFlow Lite (`.tflite`)** for real-time inference.
+
+### Detected Classes
+
+The model detects two classes:
+
+1. `Ambulance`
+2. `Fire_Engine`
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Main programming |
+| OpenCV | Image and video processing |
+| TensorFlow | Model training |
+| TensorFlow Lite | Real-time model inference |
+| SSD MobileNet V2 FPNLite | Object detection |
+| LabelImg | Image annotation |
+| gTTS | Voice alert generation |
+| Pyglet | Audio playback |
+| ESP32 | IoT controller |
+| Blynk | Communication |
+| Arduino IDE | ESP32 programming |
+| Relay | Hardware control |
+
+---
+
+## 🔄 System Workflow
+
+```text
+Camera
+   ↓
+Live Video Frame
+   ↓
+OpenCV Preprocessing
+   ↓
+TensorFlow Lite Model
+   ↓
+Object Detection
+   ↓
+┌───────────────────────┐
+│ Ambulance / Fire Engine│
+└───────────┬───────────┘
+            ↓
+    Confidence Check
+            ↓
+     ┌──────┴──────┐
+     ↓             ↓
+Voice Alert     IoT Communication
+                    ↓
+                  ESP32
+                    ↓
+              Relay / LED
